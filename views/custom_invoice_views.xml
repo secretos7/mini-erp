@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Custom Invoice Tree View -->
+    <record id="view_custom_invoice_tree" model="ir.ui.view">
+        <field name="name">custom.invoice.tree</field>
+        <field name="model">custom.invoice</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="invoice_date"/>
+                <field name="amount_total"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Custom Invoice Form View -->
+    <record id="view_custom_invoice_form" model="ir.ui.view">
+        <field name="name">custom.invoice.form</field>
+        <field name="model">custom.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sale_order_id"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="invoice_date"/>
+                            <field name="amount_total"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <field name="invoice_line_ids">
+                        <tree>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="unit_price"/>
+                            <field name="subtotal"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action and Menu -->
+    <record id="action_custom_invoice" model="ir.actions.act_window">
+        <field name="name">Custom Invoices</field>
+        <field name="res_model">custom.invoice</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_custom_invoice" 
+              name="Custom Invoices" 
+              parent="sale.sale_menu_root" 
+              action="action_custom_invoice"/>
+</odoo>

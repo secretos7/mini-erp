@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend Sale Order Form View - Technical Validation -->
+    <record id="view_order_form_inherit_technical" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.technical</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add technical validation fields -->
+            <xpath expr="//field[@name='client_order_ref']" position="after">
+                <field name="needs_technical_validation" string="Needs Tech Validation"/>
+            </xpath>
+            
+            <!-- Add technical validation buttons -->
+            <xpath expr="//header" position="inside">
+                <button name="action_request_technical_validation" 
+                        type="object" 
+                        string="Send for Technical Validation" 
+                        class="btn-warning"
+                        invisible="state != 'draft' or not needs_technical_validation"/>
+                
+                <button name="action_technical_approve" 
+                        type="object" 
+                        string="Approve Technically" 
+                        class="btn-success"
+                        invisible="state != 'technical_validation'"/>
+                
+                <button name="action_technical_reject" 
+                        type="object" 
+                        string="Reject Technically" 
+                        class="btn-danger"
+                        invisible="state != 'technical_validation'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend Product Form View -->
+    <record id="view_product_form_inherit_technical" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.technical</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Add complex product field -->
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="is_complex_product"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

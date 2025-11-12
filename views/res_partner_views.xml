@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="after">
+                <field name="loyalty_score" readonly="1"/>
+                <field name="total_orders" readonly="1"/>
+                <field name="last_order_date" readonly="1"/>
+                <!-- Remove this line temporarily: <field name="requires_technical_validation"/> -->
+                <field name="transaction_history" readonly="1" nolabel="1" style="height: 100px;"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

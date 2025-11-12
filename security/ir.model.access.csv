@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_custom_invoice,custom.invoice,model_custom_invoice,,1,1,1,1
+access_custom_invoice_line,custom.invoice.line,model_custom_invoice_line,,1,1,1,1
